@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un Gâteau pour Toi ❤️</title>
+
+<style>
+:root{
+    --cake1:#ffb3c1;
+    --cake2:#ff9eb5;
+    --cake3:#ff8aa8;
+    --cake4:#ff759a;
+    --cream:#ffffff;
+    --plate:#ff4d6d;
+    --gold:#ffd700;
+    --flame:#ff9d00;
+    --bg:#fff5f7;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:linear-gradient(180deg,#fff5f7,#ffe4ec);
+    font-family:Arial,sans-serif;
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    text-align:center;
+    z-index:2;
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:25px;
+    font-size:2rem;
+    opacity:0;
+    animation:
+        fadeTitle 1s ease forwards 1.8s,
+        bounce 2s infinite 2.8s;
+}
+
+@keyframes fadeTitle{
+    from{
+        opacity:0;
+        transform:translateY(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Cake container animation */
+.cake-container{
+    position:relative;
+    width:280px;
+    height:340px;
+    margin:auto;
+    cursor:pointer;
+    transform:scale(0);
+    animation:showCake 1.2s ease-out forwards;
+}
+
+@keyframes showCake{
+    0%{
+        transform:scale(0) rotate(-20deg);
+        opacity:0;
+    }
+    60%{
+        transform:scale(1.1) rotate(8deg);
+        opacity:1;
+    }
+    100%{
+        transform:scale(1) rotate(0deg);
+        opacity:1;
+    }
+}
+
+/* plate */
+.plate{
+    width:330px;
+    height:18px;
+    background:var(--plate);
+    position:absolute;
+    bottom:0;
+    left:-25px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,.15);
+    transform:translateY(50px);
+    opacity:0;
+    animation:slideUp .7s ease forwards;
+}
+
+@keyframes slideUp{
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+/* layers */
+.layer{
+    width:250px;
+    height:55px;
+    position:absolute;
+    left:15px;
+    border-radius:12px;
+    box-shadow:0 5px 10px rgba(0,0,0,.08);
+    opacity:0;
+    transform:translateY(80px);
+}
+
+.layer::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:10px;
+    background:var(--cream);
+    border-radius:12px 12px 0 0;
+}
+
+.layer1{
+    bottom:18px;
+    background:var(--cake1);
+    animation:layerUp .6s .3s forwards;
+}
+.layer2{
+    bottom:78px;
+    background:var(--cake2);
+    animation:layerUp .6s .6s forwards;
+}
+.layer3{
+    bottom:138px;
+    background:var(--cake3);
+    animation:layerUp .6s .9s forwards;
+}
+.layer4{
+    bottom:198px;
+    background:var(--cake4);
+    animation:layerUp .6s 1.2s forwards;
+}
+
+@keyframes layerUp{
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+/* cream drips */
+.drip{
+    position:absolute;
+    width:18px;
+    background:var(--cream);
+    border-radius:0 0 15px 15px;
+    top:8px;
+}
+
+.layer1 .d1{left:25px;height:22px;}
+.layer1 .d2{left:80px;height:28px;}
+.layer1 .d3{left:150px;height:18px;}
+.layer1 .d4{left:205px;height:30px;}
+
+.layer2 .d1{left:35px;height:18px;}
+.layer2 .d2{left:95px;height:30px;}
+.layer2 .d3{left:170px;height:22px;}
+
+.layer3 .d1{left:45px;height:24px;}
+.layer3 .d2{left:120px;height:18px;}
+.layer3 .d3{left:190px;height:28px;}
+
+.layer4 .d1{left:60px;height:20px;}
+.layer4 .d2{left:135px;height:26px;}
+
+/* candle */
+.candle{
+    position:absolute;
+    width:14px;
+    height:55px;
+    background:repeating-linear-gradient(
+        45deg,
+        var(--gold),
+        var(--gold) 5px,
+        #fff3a1 5px,
+        #fff3a1 10px
+    );
+    top:5px;
+    left:50%;
+    transform:translateX(-50%) translateY(-40px);
+    border-radius:4px;
+    opacity:0;
+    animation:candleDrop .7s 1.5s forwards;
+}
+
+@keyframes candleDrop{
+    to{
+        transform:translateX(-50%) translateY(0);
+        opacity:1;
+    }
+}
+
+.flame{
+    width:16px;
+    height:28px;
+    background:var(--flame);
+    position:absolute;
+    top:-28px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:50% 50% 20% 20%;
+    box-shadow:0 0 18px orange;
+    animation:flicker .12s infinite alternate;
+}
+
+@keyframes flicker{
+    from{transform:translateX(-50%) scale(1);}
+    to{transform:translateX(-50%) scale(1.12);}
+}
+
+.flame.off{
+    display:none;
+}
+
+/* button */
+.btn-celebrate{
+    margin-top:25px;
+    padding:14px 30px;
+    border:none;
+    border-radius:50px;
+    background:#ff4d6d;
+    color:#fff;
+    font-size:1.1rem;
+    cursor:pointer;
+    transition:.3s;
+    opacity:0;
+    transform:translateY(30px);
+    animation:showBtn .8s 2s forwards;
+}
+
+@keyframes showBtn{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.btn-celebrate:hover{
+    transform:scale(1.08);
+    background:#ff1e52;
+}
+
+#message{
+    margin-top:20px;
+    font-size:1.4rem;
+    color:#ff4d6d;
+    opacity:0;
+    transition:1s;
+    font-weight:bold;
+}
+
+#message.show{
+    opacity:1;
+}
+
+.confetti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Joyeux Anniversaire ! 🎂</h1>
+
+<div class="cake-container" id="cake">
+
+<div class="plate"></div>
+
+<div class="layer layer1">
+<span class="drip d1"></span>
+<span class="drip d2"></span>
+<span class="drip d3"></span>
+<span class="drip d4"></span>
+</div>
+
+<div class="layer layer2">
+<span class="drip d1"></span>
+<span class="drip d2"></span>
+<span class="drip d3"></span>
+</div>
+
+<div class="layer layer3">
+<span class="drip d1"></span>
+<span class="drip d2"></span>
+<span class="drip d3"></span>
+</div>
+
+<div class="layer layer4">
+<span class="drip d1"></span>
+<span class="drip d2"></span>
+</div>
+
+<div class="candle">
+<div class="flame" id="flame"></div>
+</div>
+
+</div>
+
+<button class="btn-celebrate" id="btn">
+Nfaakhh a ASSSMAAAA ! 🕯️
+</button>
+
+<div id="message">
+Tstahel 1000 ansss ! ❤️✨
+</div>
+
+</div>
+
+<script>
+const btn = document.getElementById("btn");
+const flame = document.getElementById("flame");
+const message = document.getElementById("message");
+const cake = document.getElementById("cake");
+
+function celebrate(){
+    flame.classList.add("off");
+    message.classList.add("show");
+
+    btn.innerText = "AAASSMAAA MZEEWNAA ! ❤️";
+    btn.style.background = "#ff85a2";
+
+    for(let i=0;i<120;i++){
+        createConfetti();
+    }
+}
+
+btn.addEventListener("click", celebrate);
+cake.addEventListener("click", celebrate);
+
+function createConfetti(){
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    const colors = [
+        "#ff4d6d",
+        "#ff85a2",
+        "#ffb3c1",
+        "#ffffff",
+        "#ffd700"
+    ];
+
+    confetti.style.background =
+        colors[Math.floor(Math.random()*colors.length)];
+
+    confetti.style.left = Math.random()*100 + "vw";
+    confetti.style.top = "-10px";
+
+    const size = Math.random()*8 + 5;
+    confetti.style.width = size + "px";
+    confetti.style.height = size + "px";
+
+    const duration = Math.random()*3 + 2;
+
+    confetti.style.transition =
+        `top ${duration}s linear, transform ${duration}s linear`;
+
+    document.body.appendChild(confetti);
+
+    setTimeout(()=>{
+        confetti.style.top = "110vh";
+        confetti.style.transform =
+            `translateX(${Math.random()*200-100}px)
+             rotate(${Math.random()*720}deg)`;
+    },10);
+
+    setTimeout(()=>{
+        confetti.remove();
+    },duration*1000);
+}
+</script>
+
+</body>
+</html>
